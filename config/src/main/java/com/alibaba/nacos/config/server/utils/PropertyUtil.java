@@ -29,6 +29,8 @@ import java.io.IOException;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static com.alibaba.nacos.persistence.configuration.DatasourceConfiguration.setUseExternalDB;
+
 /**
  * Properties util.
  *
@@ -278,6 +280,8 @@ public class PropertyUtil implements ApplicationContextInitializer<ConfigurableA
             setDumpChangeOn(getBoolean(PropertiesConstant.DUMP_CHANGE_ON, dumpChangeOn));
             setDumpChangeWorkerInterval(
                     getLong(PropertiesConstant.DUMP_CHANGE_WORKER_INTERVAL, dumpChangeWorkerInterval));
+            String platform = getString("spring.sql.init.platform", "");
+            setUseExternalDB("mysql".equalsIgnoreCase(platform) || "postgresql".equalsIgnoreCase(platform));
         } catch (Exception e) {
             LOGGER.error("read application.properties failed", e);
             throw e;

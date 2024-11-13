@@ -124,6 +124,9 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
             }
             PersistenceExecutor.scheduleTask(new CheckDbHealthTask(), 10, 10, TimeUnit.SECONDS);
         }
+        if(jt.getDataSource() == null){
+            jt.setDataSource(dataSourceList.get(0));
+        }
     }
     
     @Override
@@ -137,10 +140,10 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
                         //check datasource connection
                         ConnectionCheckUtil.checkDataSourceConnection(dataSource);
                         
-                        JdbcTemplate jdbcTemplate = new JdbcTemplate();
-                        jdbcTemplate.setQueryTimeout(queryTimeout);
-                        jdbcTemplate.setDataSource(dataSource);
-                        testJtListNew.add(jdbcTemplate);
+
+                        jt.setQueryTimeout(queryTimeout);
+                        jt.setDataSource(dataSource);
+                        testJtListNew.add(jt);
                         isHealthListNew.add(Boolean.TRUE);
                     });
             
