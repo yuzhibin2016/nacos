@@ -108,7 +108,7 @@ public abstract class AbstractPostgresqlMapper extends AbstractMapper {
                 sql.append(column).append(" = ").append("?");
             }
             if (i != params.size() - 1) {
-                sql.append("AND ");
+                sql.append(" AND ");
             }
         }
 
