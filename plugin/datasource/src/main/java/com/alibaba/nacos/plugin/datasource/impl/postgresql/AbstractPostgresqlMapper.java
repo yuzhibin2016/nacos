@@ -28,7 +28,7 @@ public abstract class AbstractPostgresqlMapper extends AbstractMapper {
         sql.append(getTableName());
         sql.append(" ");
 
-        if (where.size() == 0) {
+        if (where.isEmpty()) {
             return sql.toString();
         }
 
@@ -53,67 +53,7 @@ public abstract class AbstractPostgresqlMapper extends AbstractMapper {
         return sql.toString();
     }
 
-    @Override
-    public String update(List<String> columns, List<String> where) {
-        StringBuilder sql = new StringBuilder();
-        String method = "UPDATE ";
-        sql.append(method);
-        sql.append(getTableName()).append(" ").append("SET ");
 
-        for (int i = 0; i < columns.size(); i++) {
-            sql.append(columns.get(i)).append(" = ").append("?");
-            if (i != columns.size() - 1) {
-                sql.append(",");
-            }
-        }
-
-        if (where.size() == 0) {
-            return sql.toString();
-        }
-
-        sql.append(" WHERE ");
-
-        for (int i = 0; i < where.size(); i++) {
-            String column = where.get(i);
-            if ("tenant_id".equalsIgnoreCase(column)) {
-                sql.append("(");
-                sql.append(column).append(" = ").append("?");
-                sql.append(" OR ");
-                sql.append(column).append(" IS NULL ");
-                sql.append(")");
-            } else {
-                sql.append(column).append(" = ").append("?");
-            }
-            if (i != where.size() - 1) {
-                sql.append(" AND ");
-            }
-        }
-        return sql.toString();
-    }
-
-    @Override
-    public String delete(List<String> params) {
-        StringBuilder sql = new StringBuilder();
-        String method = "DELETE ";
-        sql.append(method).append("FROM ").append(getTableName()).append(" ").append("WHERE ");
-        for (int i = 0; i < params.size(); i++) {
-            String column = params.get(i);
-            if ("tenant_id".equalsIgnoreCase(column)) {
-                sql.append("(");
-                sql.append(column).append(" = ").append("?");
-                sql.append(" OR ");
-                sql.append(column).append(" IS NULL ");
-                sql.append(")");
-            } else {
-                sql.append(column).append(" = ").append("?");
-            }
-            if (i != params.size() - 1) {
-                sql.append(" AND ");
-            }
-        }
-
-        return sql.toString();
-    }
 
     @Override
     public String count(List<String> where) {

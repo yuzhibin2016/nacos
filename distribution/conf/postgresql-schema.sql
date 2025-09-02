@@ -367,7 +367,7 @@ CREATE TABLE "users" (
 -- Records of users
 -- ----------------------------
 BEGIN;
-INSERT INTO "users" VALUES ('nacos', '$2a$10$EuWPZHzz32dJN7jexM34MOeYirDdFAZm2kuWj7VEOJhhZkDrxfvUu', TRUE);
+INSERT INTO "users" VALUES ('nacos', '$2a$10$WDKqHnmDPHMZVen2jl72YOqZMj6Lc8T5J3Xk0p313P33h4PnmBGKO', TRUE);
 COMMIT;
 
 -- ----------------------------

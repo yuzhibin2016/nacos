@@ -141,7 +141,7 @@ public abstract class AbstractMapper implements Mapper {
         sql.append(getTableName());
         sql.append(" ");
 
-        if (null == where || where.size() == 0) {
+        if (null == where || where.isEmpty()) {
             return sql.toString();
         }
 
