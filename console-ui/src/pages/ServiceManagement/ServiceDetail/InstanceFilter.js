@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
-import { Input, ConfigProvider, Button, Form, Tag, Card } from '@alifd/next';
-import { isDiff } from './util';
+import {Button, Card, ConfigProvider, Form, Input, Tag} from '@alifd/next';
 
 const { Group: TagGroup, Closeable: CloseableTag } = Tag;
 const FormItem = Form.Item;

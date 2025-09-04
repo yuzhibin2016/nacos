@@ -17,11 +17,10 @@
 package com.alibaba.nacos.client.naming.utils;
 
 import com.alibaba.nacos.api.PropertyKeyConst;
+import com.alibaba.nacos.client.env.NacosClientProperties;
 import com.alibaba.nacos.common.utils.StringUtils;
 
 import java.io.File;
-
-import com.alibaba.nacos.client.env.NacosClientProperties;
 
 /**
  * Cache Dir Utils.

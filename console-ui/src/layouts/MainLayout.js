@@ -15,13 +15,13 @@
  */
 
 import React from 'react';
-import { withRouter } from 'react-router-dom';
-import { connect } from 'react-redux';
+import {withRouter} from 'react-router-dom';
+import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
-import { ConfigProvider, Icon, Menu, Message, Dialog, Badge } from '@alifd/next';
+import {Badge, ConfigProvider, Dialog, Icon, Menu, Message} from '@alifd/next';
 import Header from './Header';
-import { getState, getNotice, getGuide } from '../reducers/base';
-import getMenuData, { McpServerManagementRoute, McpServerManagementRouteName } from './menu';
+import {getGuide, getNotice, getState} from '../reducers/base';
+import getMenuData from './menu';
 import './index.scss';
 
 const { SubMenu, Item } = Menu;

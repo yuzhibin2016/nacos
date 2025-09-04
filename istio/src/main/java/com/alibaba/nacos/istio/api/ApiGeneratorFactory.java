@@ -29,7 +29,13 @@ import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.alibaba.nacos.istio.api.ApiConstants.*;
+import static com.alibaba.nacos.istio.api.ApiConstants.CLUSTER_TYPE;
+import static com.alibaba.nacos.istio.api.ApiConstants.ENDPOINT_TYPE;
+import static com.alibaba.nacos.istio.api.ApiConstants.LISTENER_TYPE;
+import static com.alibaba.nacos.istio.api.ApiConstants.MCP_PREFIX;
+import static com.alibaba.nacos.istio.api.ApiConstants.ROUTE_TYPE;
+import static com.alibaba.nacos.istio.api.ApiConstants.SERVICE_ENTRY_COLLECTION;
+import static com.alibaba.nacos.istio.api.ApiConstants.SERVICE_ENTRY_PROTO_PACKAGE;
 
 /**
  * @author special.fy

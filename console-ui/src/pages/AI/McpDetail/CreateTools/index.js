@@ -1,21 +1,7 @@
-import React, { Children, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import {
-  Dialog,
-  Field,
-  Form,
-  Input,
-  Grid,
-  Table,
-  Button,
-  Message,
-  Select,
-  Tree,
-  Switch,
-  Tag,
-} from '@alifd/next';
-import { formitemLayout, GetTitle, tableOperation } from './components';
-import { request } from '../../../../globalLib';
-import { object } from 'prop-types';
+import React, {useImperativeHandle, useState} from 'react';
+import {Button, Dialog, Field, Form, Grid, Input, Message, Select, Switch, Tag, Tree,} from '@alifd/next';
+import {formitemLayout} from './components';
+import {request} from '../../../../globalLib';
 import MonacoEditor from '../../../../components/MonacoEditor';
 
 const { Row, Col } = Grid;

@@ -17,13 +17,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './index.scss';
-import { Button, ConfigProvider, Radio } from '@alifd/next';
+import {Button, ConfigProvider, Radio} from '@alifd/next';
 import PageTitle from '../../components/PageTitle';
-import { changeLanguage } from '@/reducers/locale';
+import {changeLanguage} from '@/reducers/locale';
 import changeTheme from '../../theme';
 import changeNameShow from '../../components/NameSpaceList/show';
-import { connect } from 'react-redux';
-import { LANGUAGE_KEY, NAME_SHOW, THEME } from '../../constants';
+import {connect} from 'react-redux';
+import {LANGUAGE_KEY, NAME_SHOW, THEME} from '../../constants';
 
 const { Group: RadioGroup } = Radio;
 

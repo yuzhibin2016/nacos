@@ -17,11 +17,11 @@
 package com.alibaba.nacos.core.utils;
 
 import com.alibaba.nacos.common.http.param.MediaType;
+import jakarta.servlet.ServletInputStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 
-import jakarta.servlet.ServletInputStream;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Map;

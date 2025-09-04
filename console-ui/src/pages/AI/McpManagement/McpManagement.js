@@ -15,36 +15,31 @@
  */
 
 import React from 'react';
-import PropTypes, { string } from 'prop-types';
+import PropTypes from 'prop-types';
 import {
   Button,
   Checkbox,
-  Collapse,
   ConfigProvider,
   Dialog,
-  Dropdown,
   Field,
   Form,
-  Icon,
-  Tag,
   Input,
   Message,
   Pagination,
-  Select,
   Table,
+  Tag,
 } from '@alifd/next';
 import BatchHandle from 'components/BatchHandle';
 import RegionGroup from 'components/RegionGroup';
 import ShowCodeing from 'components/ShowCodeing';
 import DeleteDialog from 'components/DeleteDialog';
 import DashboardCard from './DashboardCard';
-import { getParams, request, setParams } from '@/globalLib';
-import { goLogin } from '../../../globalLib';
-import { connect } from 'react-redux';
-import { getConfigs, getConfigsV2 } from '../../../reducers/configuration';
+import {getParams, request, setParams} from '@/globalLib';
+import {connect} from 'react-redux';
+import {getConfigs, getConfigsV2} from '../../../reducers/configuration';
 import PageTitle from '../../../components/PageTitle';
 
-import { GLOBAL_PAGE_SIZE_LIST, LANGUAGE_KEY, LOGINPAGE_ENABLED } from '../../../constants';
+import {GLOBAL_PAGE_SIZE_LIST, LANGUAGE_KEY} from '../../../constants';
 import TotalRender from '../../../components/Page/TotalRender';
 
 @connect(

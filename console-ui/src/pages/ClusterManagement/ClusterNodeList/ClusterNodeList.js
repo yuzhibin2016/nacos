@@ -18,20 +18,20 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {
   Button,
-  Field,
-  Tag,
   Collapse,
+  ConfigProvider,
+  Dialog,
+  Field,
   Form,
   Grid,
   Input,
   Loading,
+  Message,
   Pagination,
   Table,
-  Dialog,
-  ConfigProvider,
-  Message,
+  Tag,
 } from '@alifd/next';
-import { request } from '../../../globalLib';
+import {request} from '../../../globalLib';
 import axios from 'axios';
 import PageTitle from '../../../components/PageTitle';
 

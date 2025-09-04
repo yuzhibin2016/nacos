@@ -16,6 +16,10 @@
 
 package com.alibaba.nacos.ai.index;
 
+import com.alibaba.nacos.ai.config.McpCacheIndexProperties;
+import com.alibaba.nacos.ai.model.mcp.McpServerIndexData;
+import com.alibaba.nacos.common.utils.StringUtils;
+
 import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -25,10 +29,6 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-
-import com.alibaba.nacos.ai.config.McpCacheIndexProperties;
-import com.alibaba.nacos.ai.model.mcp.McpServerIndexData;
-import com.alibaba.nacos.common.utils.StringUtils;
 
 /**
  * Memory-based MCP cache index implementation with optimized locking.

@@ -1,27 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getParams, setParams, request } from '../../../globalLib';
+import {getParams, request} from '../../../globalLib';
 import {
   Balloon,
   Button,
+  ConfigProvider,
   Dialog,
   Field,
   Form,
-  Icon,
   Grid,
+  Icon,
   Input,
   Loading,
   Message,
   NumberPicker,
-  Select,
   Radio,
-  ConfigProvider,
+  Select,
   Switch,
-  Tab,
 } from '@alifd/next';
 import ShowTools from '../McpDetail/ShowTools';
 import MonacoEditor from '../../../components/MonacoEditor';
-import { McpServerManagementRoute } from '../../../layouts/menu';
+import {McpServerManagementRoute} from '../../../layouts/menu';
+
 const { Row, Col } = Grid;
 
 const FormItem = Form.Item;

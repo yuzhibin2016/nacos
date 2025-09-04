@@ -18,20 +18,19 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {
   Button,
+  ConfigProvider,
+  Dialog,
   Field,
   Form,
   Grid,
   Input,
-  Loading,
-  Pagination,
-  Table,
-  Dialog,
   Message,
-  ConfigProvider,
+  Pagination,
   Switch,
+  Table,
 } from '@alifd/next';
-import { getParams, setParams, request } from '../../../globalLib';
-import { generateUrl } from '../../../utils/nacosutil';
+import {getParams, request, setParams} from '../../../globalLib';
+import {generateUrl} from '../../../utils/nacosutil';
 import RegionGroup from '../../../components/RegionGroup';
 import EditServiceDialog from '../ServiceDetail/EditServiceDialog';
 import ShowServiceCodeing from 'components/ShowCodeing/ShowServiceCodeing';
@@ -39,7 +38,7 @@ import PageTitle from '../../../components/PageTitle';
 import TotalRender from '../../../components/Page/TotalRender';
 
 import './ServiceList.scss';
-import { GLOBAL_PAGE_SIZE_LIST } from '../../../constants';
+import {GLOBAL_PAGE_SIZE_LIST} from '../../../constants';
 
 const FormItem = Form.Item;
 const { Row, Col } = Grid;

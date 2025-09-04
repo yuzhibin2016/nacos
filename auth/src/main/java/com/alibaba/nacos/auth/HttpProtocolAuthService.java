@@ -29,8 +29,9 @@ import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.plugin.auth.api.IdentityContext;
 import com.alibaba.nacos.plugin.auth.api.Resource;
 import com.alibaba.nacos.plugin.auth.constant.SignType;
-
 import jakarta.servlet.http.HttpServletRequest;
+import org.apache.logging.log4j.util.Base64Util;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -82,5 +83,9 @@ public class HttpProtocolAuthService extends AbstractProtocolAuthService<HttpSer
         String serverIdentityKey = authConfig.getServerIdentityKey();
         String serverIdentity = request.getHeader(serverIdentityKey);
         return new ServerIdentity(serverIdentityKey, serverIdentity);
+    }
+
+    public static void main(String[] args){
+        System.out.println(Base64Util.encode("www.gisinfo.security"));
     }
 }

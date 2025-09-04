@@ -16,10 +16,6 @@
 
 package com.alibaba.nacos.ai.config;
 
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.ThreadPoolExecutor;
-
 import com.alibaba.nacos.ai.index.CachedMcpServerIndex;
 import com.alibaba.nacos.ai.index.McpCacheIndex;
 import com.alibaba.nacos.ai.index.McpServerIndex;
@@ -35,6 +31,10 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadPoolExecutor;
 
 /**
  * MCP server index configuration class.

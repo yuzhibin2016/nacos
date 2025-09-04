@@ -18,7 +18,10 @@ package com.alibaba.nacos.istio.xds;
 
 import com.alibaba.nacos.istio.api.ApiGenerator;
 import com.alibaba.nacos.istio.api.ApiGeneratorFactory;
-import com.alibaba.nacos.istio.common.*;
+import com.alibaba.nacos.istio.common.AbstractConnection;
+import com.alibaba.nacos.istio.common.NacosResourceManager;
+import com.alibaba.nacos.istio.common.ResourceSnapshot;
+import com.alibaba.nacos.istio.common.WatchedStatus;
 import com.alibaba.nacos.istio.misc.IstioConfig;
 import com.alibaba.nacos.istio.misc.Loggers;
 import com.alibaba.nacos.istio.model.PushRequest;

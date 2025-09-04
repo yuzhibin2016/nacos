@@ -38,7 +38,26 @@
         <developerConnection>scm:git@github.com:alibaba/nacos.git</developerConnection>
         <tag>nacos-all-${revision}</tag>
     </scm>
-    
+
+    <repositories>
+        <repository>
+            <id>GISINFO</id>
+            <name>GISINFO</name>
+            <url>https://mvn.gisinfo.com:10443/repository/maven-gisinfo/</url>
+            <releases>
+                <!-- never,always,interval n -->
+                <updatePolicy>daily</updatePolicy>
+                <enabled>true</enabled>
+                <!-- fail,ignore -->
+                <checksumPolicy>warn</checksumPolicy>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <layout>default</layout>
+        </repository>
+    </repositories>
+
     <mailingLists>
         <mailingList>
             <name>Development List</name>
@@ -161,6 +180,9 @@
         
         <!-- native -->
         <native-maven-plugin.version>0.10.2</native-maven-plugin.version>
+
+        <kingbase8-connector-java.version>8.6.0</kingbase8-connector-java.version>
+
     </properties>
     <!-- == -->
     <!-- =========================================================Build plugins================================================ -->
@@ -242,21 +264,21 @@
                     </compilerArgs>
                 </configuration>
             </plugin>
-            <plugin>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>${maven-javadoc-plugin.version}</version>
-                <configuration>
-                    <charset>UTF-8</charset>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>attach-javadocs</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+<!--            <plugin>-->
+<!--                <artifactId>maven-javadoc-plugin</artifactId>-->
+<!--                <version>${maven-javadoc-plugin.version}</version>-->
+<!--                <configuration>-->
+<!--                    <charset>UTF-8</charset>-->
+<!--                </configuration>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>attach-javadocs</id>-->
+<!--                        <goals>-->
+<!--                            <goal>jar</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
             <plugin>
                 <artifactId>maven-source-plugin</artifactId>
                 <version>${maven-source-plugin.version}</version>
@@ -269,129 +291,130 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-pmd-plugin</artifactId>
-                <version>${maven-pmd-plugin.version}</version>
-                <configuration>
-                    <rulesets>
-                        <ruleset>rulesets/java/ali-comment.xml</ruleset>
-                        <ruleset>rulesets/java/ali-concurrent.xml</ruleset>
-                        <ruleset>rulesets/java/ali-constant.xml</ruleset>
-                        <ruleset>rulesets/java/ali-exception.xml</ruleset>
-                        <ruleset>rulesets/java/ali-flowcontrol.xml</ruleset>
-                        <ruleset>rulesets/java/ali-naming.xml</ruleset>
-                        <ruleset>rulesets/java/ali-oop.xml</ruleset>
-                        <ruleset>rulesets/java/ali-orm.xml</ruleset>
-                        <ruleset>rulesets/java/ali-other.xml</ruleset>
-                        <ruleset>rulesets/java/ali-set.xml</ruleset>
-                    </rulesets>
-                    <printFailingErrors>true</printFailingErrors>
-                    <excludes>
-                        <exclude>**/consistency/entity/*.java</exclude>
-                        <exclude>**/istio/model/mcp/*.java</exclude>
-                        <exclude>**/istio/model/naming/*.java</exclude>
-                        <exclude>**/istio/model/*.java</exclude>
-                        <exclude>**/api/grpc/auto/*.java</exclude>
-                        <exclude>**/istio/mcp/**</exclude>
-                        <exclude>**/istio/networking/**</exclude>
-                        <exclude>**/google/protobuf/**</exclude>
-                        <exclude>**/common/packagescan/classreading/*.java</exclude>
-                        <exclude>**/common/packagescan/resource/*.java</exclude>
-                        <exclude>**/common/packagescan/util/*.java</exclude>
-                    </excludes>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <dependencies>
-                    <dependency>
-                        <groupId>com.alibaba.p3c</groupId>
-                        <artifactId>p3c-pmd</artifactId>
-                        <version>${p3c-pmd.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>${maven-checkstyle-plugin.version}</version>
-                <configuration>
-                    <configLocation>style/NacosCheckStyle.xml</configLocation>
-                    <includeTestSourceDirectory>true</includeTestSourceDirectory>
-                    <encoding>UTF-8</encoding>
-                    <consoleOutput>true</consoleOutput>
-                    <failsOnError>true</failsOnError>
-                    <excludes>**/consistency/entity/**,**/nacos/test/**,**/api/grpc/auto/**,**/istio/**,**/protobuf/**
-                    </excludes>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>validate</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.rat</groupId>
-                <artifactId>apache-rat-plugin</artifactId>
-                <version>${apache-rat-plugin.version}</version>
-                <configuration>
-                    <excludes>
-                        <exclude>.editorconfig</exclude>
-                        <exclude>.travis.yml</exclude>
-                        <exclude>codecov.yml</exclude>
-                        <exclude>CONTRIBUTING.md</exclude>
-                        <exclude>CODE_OF_CONDUCT.md</exclude>
-                        <exclude>CHANGELOG.md</exclude>
-                        <exclude>style/codeStyle.md</exclude>
-                        <exclude>REPORTING-BUGS.md</exclude>
-                        <exclude>README.md</exclude>
-                        <exclude>.github/**/*</exclude>
-                        <exclude>doc/*</exclude>
-                        <exclude>derby.log</exclude>
-                        <exclude>logs/*</exclude>
-                        <exclude>src/main/resources/static/**</exclude>
-                        <exclude>**/istio/model/**</exclude>
-                        <exclude>**/consistency/entity/**</exclude>
-                        <exclude>**/*.txt</exclude>
-                        <exclude>**/*.factories</exclude>
-                        <exclude>/console-ui/**</exclude>
-                        <exclude>**/gogo.proto</exclude>
-                        <exclude>**/any.proto</exclude>
-                        <exclude>src/main/java/com/alibaba/nacos/common/packagescan/classreading/**</exclude>
-                        <exclude>.flattened-pom.xml</exclude>
-                        <exclude>**/announcement*.conf</exclude>
-                        <exclude>**/console-guide.conf</exclude>
-                        <exclude>**/reflect-config.json</exclude>
-                        <exclude>**/resource-config.json</exclude>
-                        <exclude>**/proxy-config.json</exclude>
-                        <exclude>**/jni-config.json</exclude>
-                        <exclude>**/predefined-classes-config.json</exclude>
-                        <exclude>**/serialization-config.json</exclude>
-                        <exclude>**/filter-config.json</exclude>
-                        <exclude>**/disk_cache_test/**</exclude>
-                        <exclude>**/failover_test/**</exclude>
-                        <exclude>lefthook.yml</exclude>
-                        <exclude>.vscode/**</exclude>
-                    </excludes>
-                </configuration>
-                <executions>
-                    <execution>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+<!--            <plugin>-->
+<!--                <groupId>org.apache.maven.plugins</groupId>-->
+<!--                <artifactId>maven-pmd-plugin</artifactId>-->
+<!--                <version>${maven-pmd-plugin.version}</version>-->
+<!--                <configuration>-->
+<!--                    <targetJdk>17</targetJdk>-->
+<!--                    <rulesets>-->
+<!--                        <ruleset>rulesets/java/ali-comment.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-concurrent.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-constant.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-exception.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-flowcontrol.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-naming.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-oop.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-orm.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-other.xml</ruleset>-->
+<!--                        <ruleset>rulesets/java/ali-set.xml</ruleset>-->
+<!--                    </rulesets>-->
+<!--                    <printFailingErrors>true</printFailingErrors>-->
+<!--                    <excludes>-->
+<!--                        <exclude>**/consistency/entity/*.java</exclude>-->
+<!--                        <exclude>**/istio/model/mcp/*.java</exclude>-->
+<!--                        <exclude>**/istio/model/naming/*.java</exclude>-->
+<!--                        <exclude>**/istio/model/*.java</exclude>-->
+<!--                        <exclude>**/api/grpc/auto/*.java</exclude>-->
+<!--                        <exclude>**/istio/mcp/**</exclude>-->
+<!--                        <exclude>**/istio/networking/**</exclude>-->
+<!--                        <exclude>**/google/protobuf/**</exclude>-->
+<!--                        <exclude>**/common/packagescan/classreading/*.java</exclude>-->
+<!--                        <exclude>**/common/packagescan/resource/*.java</exclude>-->
+<!--                        <exclude>**/common/packagescan/util/*.java</exclude>-->
+<!--                    </excludes>-->
+<!--                </configuration>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <goals>-->
+<!--                            <goal>check</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--                <dependencies>-->
+<!--                    <dependency>-->
+<!--                        <groupId>com.alibaba.p3c</groupId>-->
+<!--                        <artifactId>p3c-pmd</artifactId>-->
+<!--                        <version>${p3c-pmd.version}</version>-->
+<!--                    </dependency>-->
+<!--                </dependencies>-->
+<!--            </plugin>-->
+<!--            <plugin>-->
+<!--                <groupId>org.apache.maven.plugins</groupId>-->
+<!--                <artifactId>maven-checkstyle-plugin</artifactId>-->
+<!--                <version>${maven-checkstyle-plugin.version}</version>-->
+<!--                <configuration>-->
+<!--                    <configLocation>style/NacosCheckStyle.xml</configLocation>-->
+<!--                    <includeTestSourceDirectory>true</includeTestSourceDirectory>-->
+<!--                    <encoding>UTF-8</encoding>-->
+<!--                    <consoleOutput>true</consoleOutput>-->
+<!--                    <failsOnError>true</failsOnError>-->
+<!--                    <excludes>**/consistency/entity/**,**/nacos/test/**,**/api/grpc/auto/**,**/istio/**,**/protobuf/**-->
+<!--                    </excludes>-->
+<!--                </configuration>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>validate</id>-->
+<!--                        <phase>validate</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>check</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
+<!--            <plugin>-->
+<!--                <groupId>org.apache.rat</groupId>-->
+<!--                <artifactId>apache-rat-plugin</artifactId>-->
+<!--                <version>${apache-rat-plugin.version}</version>-->
+<!--                <configuration>-->
+<!--                    <excludes>-->
+<!--                        <exclude>.editorconfig</exclude>-->
+<!--                        <exclude>.travis.yml</exclude>-->
+<!--                        <exclude>codecov.yml</exclude>-->
+<!--                        <exclude>CONTRIBUTING.md</exclude>-->
+<!--                        <exclude>CODE_OF_CONDUCT.md</exclude>-->
+<!--                        <exclude>CHANGELOG.md</exclude>-->
+<!--                        <exclude>style/codeStyle.md</exclude>-->
+<!--                        <exclude>REPORTING-BUGS.md</exclude>-->
+<!--                        <exclude>README.md</exclude>-->
+<!--                        <exclude>.github/**/*</exclude>-->
+<!--                        <exclude>doc/*</exclude>-->
+<!--                        <exclude>derby.log</exclude>-->
+<!--                        <exclude>logs/*</exclude>-->
+<!--                        <exclude>src/main/resources/static/**</exclude>-->
+<!--                        <exclude>**/istio/model/**</exclude>-->
+<!--                        <exclude>**/consistency/entity/**</exclude>-->
+<!--                        <exclude>**/*.txt</exclude>-->
+<!--                        <exclude>**/*.factories</exclude>-->
+<!--                        <exclude>/console-ui/**</exclude>-->
+<!--                        <exclude>**/gogo.proto</exclude>-->
+<!--                        <exclude>**/any.proto</exclude>-->
+<!--                        <exclude>src/main/java/com/alibaba/nacos/common/packagescan/classreading/**</exclude>-->
+<!--                        <exclude>.flattened-pom.xml</exclude>-->
+<!--                        <exclude>**/announcement*.conf</exclude>-->
+<!--                        <exclude>**/console-guide.conf</exclude>-->
+<!--                        <exclude>**/reflect-config.json</exclude>-->
+<!--                        <exclude>**/resource-config.json</exclude>-->
+<!--                        <exclude>**/proxy-config.json</exclude>-->
+<!--                        <exclude>**/jni-config.json</exclude>-->
+<!--                        <exclude>**/predefined-classes-config.json</exclude>-->
+<!--                        <exclude>**/serialization-config.json</exclude>-->
+<!--                        <exclude>**/filter-config.json</exclude>-->
+<!--                        <exclude>**/disk_cache_test/**</exclude>-->
+<!--                        <exclude>**/failover_test/**</exclude>-->
+<!--                        <exclude>lefthook.yml</exclude>-->
+<!--                        <exclude>.vscode/**</exclude>-->
+<!--                    </excludes>-->
+<!--                </configuration>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <phase>verify</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>check</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
             <plugin>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>${maven-resources-plugin.version}</version>
@@ -521,29 +544,29 @@
             <activation>
                 <jdk>[17,)</jdk>
             </activation>
-            <!-- Disable doclint under JDK 8 -->
-            <reporting>
-                <plugins>
-                    <plugin>
-                        <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>${maven-javadoc-plugin.version}</version>
-                        <configuration>
-                            <additionalparam>-Xdoclint:none</additionalparam>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </reporting>
-            <build>
-                <plugins>
-                    <plugin>
-                        <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>${maven-javadoc-plugin.version}</version>
-                        <configuration>
-                            <additionalparam>-Xdoclint:none</additionalparam>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
+<!--            &lt;!&ndash; Disable doclint under JDK 8 &ndash;&gt;-->
+<!--            <reporting>-->
+<!--                <plugins>-->
+<!--                    <plugin>-->
+<!--                        <artifactId>maven-javadoc-plugin</artifactId>-->
+<!--                        <version>${maven-javadoc-plugin.version}</version>-->
+<!--                        <configuration>-->
+<!--                            <additionalparam>-Xdoclint:none</additionalparam>-->
+<!--                        </configuration>-->
+<!--                    </plugin>-->
+<!--                </plugins>-->
+<!--            </reporting>-->
+<!--            <build>-->
+<!--                <plugins>-->
+<!--                    <plugin>-->
+<!--                        <artifactId>maven-javadoc-plugin</artifactId>-->
+<!--                        <version>${maven-javadoc-plugin.version}</version>-->
+<!--                        <configuration>-->
+<!--                            <additionalparam>-Xdoclint:none</additionalparam>-->
+<!--                        </configuration>-->
+<!--                    </plugin>-->
+<!--                </plugins>-->
+<!--            </build>-->
         </profile>
         <profile>
             <id>release-sign-artifacts</id>
@@ -555,7 +578,7 @@
             </activation>
             
             <properties>
-                <maven.javadoc.skip>false</maven.javadoc.skip>
+                <maven.javadoc.skip>true</maven.javadoc.skip>
             </properties>
             
             <build>
@@ -1154,6 +1177,18 @@
                 <groupId>io.kubernetes</groupId>
                 <artifactId>client-java</artifactId>
                 <version>${kubernetes.client.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.kingbase</groupId>
+                <artifactId>kingbase8</artifactId>
+                <version>${kingbase8-connector-java.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>42.2.14</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

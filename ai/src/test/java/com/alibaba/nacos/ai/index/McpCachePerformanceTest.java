@@ -16,7 +16,8 @@
 
 package com.alibaba.nacos.ai.index;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.alibaba.nacos.ai.config.McpCacheIndexProperties;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -26,8 +27,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
-import com.alibaba.nacos.ai.config.McpCacheIndexProperties;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * MCP缓存性能测试.

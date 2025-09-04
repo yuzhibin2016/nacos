@@ -16,18 +16,6 @@
 
 package com.alibaba.nacos.naming.misc;
 
-import static com.alibaba.nacos.naming.misc.Loggers.SRV_LOG;
-
-import java.util.Set;
-import java.util.concurrent.TimeUnit;
-
-import org.apache.hc.client5.http.HttpRoute;
-import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManager;
-import org.apache.hc.client5.http.nio.AsyncClientConnectionManager;
-import org.apache.hc.core5.pool.PoolStats;
-import org.apache.hc.core5.util.Timeout;
-import org.slf4j.Logger;
-
 import com.alibaba.nacos.common.http.AbstractApacheHttpClientFactory;
 import com.alibaba.nacos.common.http.AbstractHttpClientFactory;
 import com.alibaba.nacos.common.http.HttpClientBeanHolder;
@@ -38,6 +26,17 @@ import com.alibaba.nacos.common.http.client.NacosRestTemplate;
 import com.alibaba.nacos.common.utils.ExceptionUtil;
 import com.alibaba.nacos.common.utils.ThreadUtils;
 import com.alibaba.nacos.sys.env.EnvUtil;
+import org.apache.hc.client5.http.HttpRoute;
+import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManager;
+import org.apache.hc.client5.http.nio.AsyncClientConnectionManager;
+import org.apache.hc.core5.pool.PoolStats;
+import org.apache.hc.core5.util.Timeout;
+import org.slf4j.Logger;
+
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+import static com.alibaba.nacos.naming.misc.Loggers.SRV_LOG;
 
 /**
  * http Manager.

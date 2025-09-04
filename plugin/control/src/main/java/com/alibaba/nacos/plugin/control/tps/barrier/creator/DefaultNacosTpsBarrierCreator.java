@@ -16,8 +16,8 @@
 
 package com.alibaba.nacos.plugin.control.tps.barrier.creator;
 
-import com.alibaba.nacos.plugin.control.tps.barrier.TpsBarrier;
 import com.alibaba.nacos.plugin.control.tps.barrier.DefaultNacosTpsBarrier;
+import com.alibaba.nacos.plugin.control.tps.barrier.TpsBarrier;
 
 /**
  * default nacos tps barrier creator.

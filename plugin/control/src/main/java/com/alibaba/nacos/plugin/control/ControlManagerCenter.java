@@ -26,8 +26,8 @@ import com.alibaba.nacos.plugin.control.event.ConnectionLimitRuleChangeEvent;
 import com.alibaba.nacos.plugin.control.event.TpsControlRuleChangeEvent;
 import com.alibaba.nacos.plugin.control.rule.storage.RuleStorageProxy;
 import com.alibaba.nacos.plugin.control.spi.ControlManagerBuilder;
-import com.alibaba.nacos.plugin.control.tps.TpsControlManager;
 import com.alibaba.nacos.plugin.control.tps.DefaultTpsControlManager;
+import com.alibaba.nacos.plugin.control.tps.TpsControlManager;
 
 import java.util.Optional;
 

@@ -16,12 +16,11 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getParams, request } from '../../../globalLib';
-import { Button, ConfigProvider, Message, Pagination, Table } from '@alifd/next';
-import { HEALTHY_COLOR_MAPPING } from './constant';
+import {getParams, request} from '../../../globalLib';
+import {Button, ConfigProvider, Message, Pagination, Table} from '@alifd/next';
+import {HEALTHY_COLOR_MAPPING} from './constant';
 import EditInstanceDialog from './EditInstanceDialog';
-import { isDiff } from './util';
-import { GLOBAL_PAGE_SIZE_LIST } from '../../../constants';
+import {GLOBAL_PAGE_SIZE_LIST} from '../../../constants';
 
 @ConfigProvider.config
 class InstanceTable extends React.Component {

@@ -16,9 +16,9 @@
 
 package com.alibaba.nacos.api.ai.model.mcp;
 
-import java.util.List;
-
 import com.alibaba.nacos.api.ai.model.mcp.registry.KeyValueInput;
+
+import java.util.List;
 
 /**
  * AI MCP backend endpoint info.

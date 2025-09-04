@@ -17,13 +17,13 @@
 package com.alibaba.nacos.config.server.utils;
 
 import com.alibaba.nacos.common.utils.NamespaceUtil;
+import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.config.server.constant.Constants;
 import com.alibaba.nacos.config.server.model.ConfigListenState;
 import com.alibaba.nacos.core.utils.StringPool;
-import com.alibaba.nacos.common.utils.StringUtils;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.CharArrayWriter;
 import java.io.IOException;
 import java.io.InputStream;

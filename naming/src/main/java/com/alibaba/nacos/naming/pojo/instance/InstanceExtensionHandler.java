@@ -17,7 +17,6 @@
 package com.alibaba.nacos.naming.pojo.instance;
 
 import com.alibaba.nacos.api.naming.pojo.Instance;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 /**

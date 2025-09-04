@@ -16,8 +16,6 @@
 
 package com.alibaba.nacos.api.grpc.auto;
 
-import io.grpc.ClientCall;
-
 import static io.grpc.MethodDescriptor.generateFullMethodName;
 import static io.grpc.stub.ClientCalls.asyncUnaryCall;
 import static io.grpc.stub.ClientCalls.blockingUnaryCall;

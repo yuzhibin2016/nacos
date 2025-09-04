@@ -1,7 +1,5 @@
-import { Dialog, Message } from '@alifd/next';
-import { request } from '../../../../globalLib';
+import {Dialog} from '@alifd/next';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 const DeleteTool = props => {
   const { record, locale, getServerDetail, serverConfig } = props;

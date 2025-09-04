@@ -1,14 +1,14 @@
 import React from 'react';
-import { Card, Form, Input, Message, ConfigProvider, Field, Dialog } from '@alifd/next';
-import { withRouter } from 'react-router-dom';
+import {Card, ConfigProvider, Dialog, Field, Form, Input, Message} from '@alifd/next';
+import {withRouter} from 'react-router-dom';
 
 import './index.scss';
 import Header from '../../layouts/Header';
 import PropTypes from 'prop-types';
-import { admin, guide, state } from '../../reducers/base';
-import { connect } from 'react-redux';
-import { generateRandomPassword, goLogin } from '../../globalLib';
-import { LOGINPAGE_ENABLED } from '../../constants';
+import {admin, guide, state} from '../../reducers/base';
+import {connect} from 'react-redux';
+import {generateRandomPassword, goLogin} from '../../globalLib';
+import {LOGINPAGE_ENABLED} from '../../constants';
 
 const FormItem = Form.Item;
 

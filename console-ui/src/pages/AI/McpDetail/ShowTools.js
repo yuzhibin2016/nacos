@@ -1,11 +1,11 @@
-import React, { useRef, useState } from 'react';
-import { Button, Card, Dialog, Form, Grid, Icon, Input, Message, Tree, Upload } from '@alifd/next';
+import React, {useRef, useState} from 'react';
+import {Button, Card, Dialog, Form, Grid, Icon, Input, Message, Tree, Upload} from '@alifd/next';
 import CreateTools from './CreateTools';
 import DeleteTool from './CreateTools/DeleteTool';
-import { getParams, request } from '../../../globalLib';
+import {getParams, request} from '../../../globalLib';
 import swagger2openapi from 'swagger2openapi';
 import YAML from 'js-yaml';
-import { extractToolsFromOpenAPI } from './Swagger2Tools';
+import {extractToolsFromOpenAPI} from './Swagger2Tools';
 
 const { Row, Col } = Grid;
 const currentNamespace = getParams('namespace');
@@ -703,22 +703,22 @@ const ShowTools = props => {
             min-height: 400px;
             margin-top: 20px;
           }
-          
+
           .tools-sidebar {
             width: 250px;
             border-right: 1px solid #e6e6e6;
             margin-right: 16px;
           }
-          
+
           .tools-content {
             flex: 1;
           }
-          
+
           @media (max-width: 768px) {
             .tools-layout {
               flex-direction: column;
             }
-            
+
             .tools-sidebar {
               width: 100%;
               border-right: none;

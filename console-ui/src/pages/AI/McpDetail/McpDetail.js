@@ -1,21 +1,10 @@
 import React from 'react';
-import {
-  Divider,
-  ConfigProvider,
-  Loading,
-  Grid,
-  Table,
-  Button,
-  Select,
-  Form,
-  Tab,
-  Message,
-  Tree,
-} from '@alifd/next';
-import { getParams, request } from '../../../globalLib';
+import {Button, ConfigProvider, Divider, Grid, Loading, Message, Select, Tab,} from '@alifd/next';
+import {getParams, request} from '../../../globalLib';
 import PropTypes from 'prop-types';
-import { generateUrl } from '../../../utils/nacosutil';
+import {generateUrl} from '../../../utils/nacosutil';
 import ShowTools from './ShowTools';
+
 const { Row, Col } = Grid;
 
 @ConfigProvider.config
@@ -1524,12 +1513,12 @@ class McpDetail extends React.Component {
               display: flex;
               gap: 24px;
             }
-            
+
             .left-content {
               flex: 1;
               min-width: 0;
             }
-            
+
             .right-content {
               width: 350px;
               flex-shrink: 0;
@@ -1537,7 +1526,7 @@ class McpDetail extends React.Component {
               word-wrap: break-word;
               word-break: break-word;
             }
-            
+
             @media (max-width: 768px) {
               .server-config-responsive {
                 margin-top: 24px !important;
@@ -1558,13 +1547,13 @@ class McpDetail extends React.Component {
                 word-break: break-word;
               }
             }
-            
+
             @media (max-width: 1024px) and (min-width: 769px) {
               .right-content {
                 width: 280px;
               }
             }
-            
+
             @media (max-width: 900px) and (min-width: 769px) {
               .responsive-layout {
                 flex-direction: column !important;
@@ -1582,7 +1571,7 @@ class McpDetail extends React.Component {
                 word-break: break-word;
               }
             }
-            
+
             @media (max-width: 1024px) {
               .right-content {
                 width: 300px;

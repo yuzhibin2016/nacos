@@ -16,11 +16,10 @@
 
 package com.alibaba.nacos.api.ai.model.mcp;
 
+import com.alibaba.nacos.api.ai.constant.AiConstants;
 import com.alibaba.nacos.api.ai.model.mcp.registry.KeyValueInput;
 
 import java.util.List;
-
-import com.alibaba.nacos.api.ai.constant.AiConstants;
 
 /**
  * Specific endpoint information exposed to the outside.

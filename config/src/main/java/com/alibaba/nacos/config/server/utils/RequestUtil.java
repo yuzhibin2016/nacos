@@ -21,7 +21,6 @@ import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.core.context.RequestContextHolder;
 import com.alibaba.nacos.core.utils.WebUtils;
 import com.alibaba.nacos.plugin.auth.api.IdentityContext;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 /**

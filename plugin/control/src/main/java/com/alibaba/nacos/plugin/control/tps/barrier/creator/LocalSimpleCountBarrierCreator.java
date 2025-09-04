@@ -16,8 +16,8 @@
 
 package com.alibaba.nacos.plugin.control.tps.barrier.creator;
 
-import com.alibaba.nacos.plugin.control.tps.barrier.RuleBarrier;
 import com.alibaba.nacos.plugin.control.tps.barrier.LocalSimpleCountRuleBarrier;
+import com.alibaba.nacos.plugin.control.tps.barrier.RuleBarrier;
 
 import java.util.concurrent.TimeUnit;
 

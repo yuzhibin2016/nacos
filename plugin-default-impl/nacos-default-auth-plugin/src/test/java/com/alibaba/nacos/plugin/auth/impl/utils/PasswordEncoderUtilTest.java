@@ -42,7 +42,7 @@ class PasswordEncoderUtilTest {
     @Test
     void encode() {
         String str = PasswordEncoderUtil.encode("nacos");
-        String str2 = PasswordEncoderUtil.encode("nacos");
+        String str2 = PasswordEncoderUtil.encode("GISinfo!23~");
         assertNotEquals(str2, str);
     }
     

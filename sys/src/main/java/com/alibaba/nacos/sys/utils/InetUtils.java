@@ -42,11 +42,11 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import static com.alibaba.nacos.sys.env.Constants.IP_ADDRESS;
+import static com.alibaba.nacos.sys.env.Constants.NACOS_REMOTE_GRPC_LISTEN_IP;
 import static com.alibaba.nacos.sys.env.Constants.NACOS_SERVER_IP;
 import static com.alibaba.nacos.sys.env.Constants.PREFER_HOSTNAME_OVER_IP;
 import static com.alibaba.nacos.sys.env.Constants.SYSTEM_PREFER_HOSTNAME_OVER_IP;
 import static com.alibaba.nacos.sys.env.Constants.USE_ONLY_SITE_INTERFACES;
-import static com.alibaba.nacos.sys.env.Constants.NACOS_REMOTE_GRPC_LISTEN_IP;
 
 /**
  * Network card operation tool class.

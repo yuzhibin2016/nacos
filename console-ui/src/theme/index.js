@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { THEME } from '../constants';
+import {THEME} from '../constants';
 
 const changeTheme = theme => dispatch => {
   if (theme === 'dark') {

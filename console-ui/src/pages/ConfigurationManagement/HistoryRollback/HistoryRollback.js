@@ -16,25 +16,16 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import {
-  ConfigProvider,
-  Field,
-  Form,
-  Loading,
-  Pagination,
-  Select,
-  Table,
-  Message,
-} from '@alifd/next';
+import {ConfigProvider, Field, Form, Loading, Message, Pagination, Select, Table,} from '@alifd/next';
 import RegionGroup from 'components/RegionGroup';
-import { getParams, setParams, request } from '@/globalLib';
+import {getParams, request, setParams} from '@/globalLib';
 
 import './index.scss';
 import DiffEditorDialog from '../../../components/DiffEditorDialog';
 import QueryResult from '../../../components/QueryResult';
 import PageTitle from '../../../components/PageTitle';
-import { connect } from 'react-redux';
-import { getState } from '../../../reducers/base';
+import {connect} from 'react-redux';
+import {getState} from '../../../reducers/base';
 
 @connect(state => ({ ...state.base }), { getState })
 @ConfigProvider.config

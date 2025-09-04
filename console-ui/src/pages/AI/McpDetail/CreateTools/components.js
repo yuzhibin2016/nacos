@@ -1,5 +1,5 @@
 import React from 'react';
-import { Form, Table, Button } from '@alifd/next';
+import {Button, Form, Table} from '@alifd/next';
 
 // 表单布局
 export const formitemLayout = {

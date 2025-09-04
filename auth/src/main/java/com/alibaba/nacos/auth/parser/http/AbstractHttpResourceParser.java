@@ -17,7 +17,6 @@
 package com.alibaba.nacos.auth.parser.http;
 
 import com.alibaba.nacos.auth.parser.AbstractResourceParser;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 /**

@@ -32,7 +32,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static com.alibaba.nacos.istio.api.ApiConstants.*;
+import static com.alibaba.nacos.istio.api.ApiConstants.MCP_RESOURCE_PROTO;
+import static com.alibaba.nacos.istio.api.ApiConstants.SERVICE_ENTRY_PROTO;
 import static com.alibaba.nacos.istio.util.IstioCrdUtil.buildServiceEntry;
 import static com.alibaba.nacos.istio.util.IstioCrdUtil.parseServiceEntryNameToServiceName;
 

@@ -16,8 +16,8 @@
 
 package com.alibaba.nacos.core.remote.tls;
 
-import com.alibaba.nacos.common.remote.client.RpcTlsConfigFactory;
 import com.alibaba.nacos.common.remote.client.RpcConstants;
+import com.alibaba.nacos.common.remote.client.RpcTlsConfigFactory;
 
 import java.util.Properties;
 

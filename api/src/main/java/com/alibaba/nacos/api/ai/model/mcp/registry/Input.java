@@ -16,9 +16,9 @@
 
 package com.alibaba.nacos.api.ai.model.mcp.registry;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.List;
 
 /**
  * Input model for MCP registry argument input.

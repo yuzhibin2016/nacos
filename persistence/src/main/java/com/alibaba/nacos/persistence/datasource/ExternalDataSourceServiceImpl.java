@@ -16,16 +16,21 @@
 
 package com.alibaba.nacos.persistence.datasource;
 
+import com.alibaba.nacos.api.exception.NacosException;
+import com.alibaba.nacos.api.exception.runtime.NacosRuntimeException;
 import com.alibaba.nacos.common.utils.ConvertUtils;
 import com.alibaba.nacos.common.utils.InternetAddressUtil;
+import com.alibaba.nacos.common.utils.ResourceUtils;
 import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.persistence.configuration.DatasourceConfiguration;
+import com.alibaba.nacos.persistence.constants.PersistenceConstant;
 import com.alibaba.nacos.persistence.monitor.DatasourceMetrics;
 import com.alibaba.nacos.persistence.utils.ConnectionCheckUtil;
 import com.alibaba.nacos.persistence.utils.DatasourcePlatformUtil;
 import com.alibaba.nacos.persistence.utils.PersistenceExecutor;
 import com.alibaba.nacos.sys.env.EnvUtil;
 import com.zaxxer.hikari.HikariDataSource;
+import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -36,7 +41,10 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import javax.sql.DataSource;
+import java.io.File;
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -47,42 +55,42 @@ import java.util.concurrent.TimeUnit;
  * @author Nacos
  */
 public class ExternalDataSourceServiceImpl implements DataSourceService {
-    
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ExternalDataSourceServiceImpl.class);
-    
+
     /**
      * JDBC execute timeout value, unit:second.
      */
     private int queryTimeout = 3;
-    
+
     private static final int TRANSACTION_QUERY_TIMEOUT = 5;
-    
+
     private static final int DB_MASTER_SELECT_THRESHOLD = 1;
-    
+
     private static final String DB_LOAD_ERROR_MSG = "[db-load-error]load jdbc.properties error";
-    
+
     private List<HikariDataSource> dataSourceList = new ArrayList<>();
-    
+
     private JdbcTemplate jt;
-    
+
     private DataSourceTransactionManager tm;
-    
+
     private TransactionTemplate tjt;
-    
+
     private JdbcTemplate testMasterJt;
-    
+
     private JdbcTemplate testMasterWritableJt;
-    
+
     private volatile List<JdbcTemplate> testJtList;
-    
+
     private volatile List<Boolean> isHealthList;
-    
+
     private volatile int masterIndex;
-    
+
     private String dataSourceType = "";
-    
+
     private final String defaultDataSourceType = "";
-    
+
     @Override
     public void init() {
         queryTimeout = ConvertUtils.toInt(System.getProperty("QUERYTIMEOUT"), 3);
@@ -90,27 +98,27 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
         // Set the maximum number of records to prevent memory expansion
         jt.setMaxRows(50000);
         jt.setQueryTimeout(queryTimeout);
-        
+
         testMasterJt = new JdbcTemplate();
         testMasterJt.setQueryTimeout(queryTimeout);
-        
+
         testMasterWritableJt = new JdbcTemplate();
         // Prevent the login interface from being too long because the main library is not available
         testMasterWritableJt.setQueryTimeout(1);
-        
+
         //  Database health check
-        
+
         testJtList = new ArrayList<>();
         isHealthList = new ArrayList<>();
-        
+
         tm = new DataSourceTransactionManager();
         tjt = new TransactionTemplate(tm);
-        
+
         // Transaction timeout needs to be distinguished from ordinary operations.
         tjt.setTimeout(TRANSACTION_QUERY_TIMEOUT);
-        
+
         dataSourceType = DatasourcePlatformUtil.getDatasourcePlatform(defaultDataSourceType);
-        
+
         if (DatasourceConfiguration.isUseExternalDb()) {
             try {
                 reload();
@@ -118,32 +126,92 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
                 LOGGER.error("[ExternalDataSourceService] datasource reload error", e);
                 throw new RuntimeException(DB_LOAD_ERROR_MSG, e);
             }
-            
+
             if (this.dataSourceList.size() > DB_MASTER_SELECT_THRESHOLD) {
                 PersistenceExecutor.scheduleTask(new SelectMasterTask(), 10, 10, TimeUnit.SECONDS);
             }
             PersistenceExecutor.scheduleTask(new CheckDbHealthTask(), 10, 10, TimeUnit.SECONDS);
+            if (!this.dataSourceList.isEmpty()) {
+                jt.setDataSource(this.dataSourceList.get(0));
+                DataSource ds = jt.getDataSource();
+                try {
+                    if ("postgresql".equals(EnvUtil.getProperty("spring.sql.init.platform")) || "kingbase".equals(EnvUtil.getProperty("spring.sql.init.platform"))) {
+                        execute(ds.getConnection(), "META-INF/postgresql-schema.sql");
+                    }
+                } catch (Exception e) {
+                    if (LOGGER.isErrorEnabled()) {
+                        LOGGER.error(e.getMessage(), e);
+                    }
+                    throw new NacosRuntimeException(NacosException.SERVER_ERROR, "load postgresql-schema.sql error.", e);
+                }
+            }
         }
     }
-    
+
+    /**
+     * Execute sql.
+     *
+     * @param conn connect.
+     * @param sqlFile sql.
+     *
+     * @throws Exception Exception.
+     */
+    private void execute(Connection conn, String sqlFile) throws Exception {
+        try (Statement stmt = conn.createStatement()) {
+            List<String> sqlList = loadSql(sqlFile);
+            for (String sql : sqlList) {
+                try {
+                    stmt.execute(sql);
+                } catch (Exception e) {
+                    LOGGER.warn(e.getMessage());
+                }
+            }
+        }
+    }
+
+    /**
+     * Load sql.
+     *
+     * @param sqlFile sql.
+     *
+     * @return sqls.
+     *
+     * @throws Exception Exception.
+     */
+    private List<String> loadSql(String sqlFile) throws Exception {
+        List<String> sqlList = new ArrayList<>();
+        File file = new File(
+                EnvUtil.getNacosHome() + File.separator + "conf" + File.separator + "postgresql-schema.sql");
+        try {
+            if(!file.exists()){
+                file = ResourceUtils.getResourceAsFile(this.getClass().getClassLoader(), sqlFile);
+            }
+
+            sqlList.add(FileUtils.readFileToString(file, PersistenceConstant.DEFAULT_ENCODE));
+            return sqlList;
+        } catch (Exception ex) {
+            throw new Exception(ex.getMessage());
+        }
+    }
+
     @Override
     public synchronized void reload() throws IOException {
         try {
             final List<JdbcTemplate> testJtListNew = new ArrayList<JdbcTemplate>();
             final List<Boolean> isHealthListNew = new ArrayList<Boolean>();
-            
+
             List<HikariDataSource> dataSourceListNew = new ExternalDataSourceProperties()
                     .build(EnvUtil.getEnvironment(), (dataSource) -> {
                         //check datasource connection
                         ConnectionCheckUtil.checkDataSourceConnection(dataSource);
-                        
+
                         JdbcTemplate jdbcTemplate = new JdbcTemplate();
                         jdbcTemplate.setQueryTimeout(queryTimeout);
                         jdbcTemplate.setDataSource(dataSource);
                         testJtListNew.add(jdbcTemplate);
                         isHealthListNew.add(Boolean.TRUE);
                     });
-            
+
             final List<HikariDataSource> dataSourceListOld = dataSourceList;
             final List<JdbcTemplate> testJtListOld = testJtList;
             dataSourceList = dataSourceListNew;
@@ -151,7 +219,7 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
             isHealthList = isHealthListNew;
             new SelectMasterTask().run();
             new CheckDbHealthTask().run();
-            
+
             //close old datasource.
             if (dataSourceListOld != null && !dataSourceListOld.isEmpty()) {
                 for (HikariDataSource dataSource : dataSourceListOld) {
@@ -168,15 +236,15 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
             throw new IOException(e);
         }
     }
-    
+
     @Override
     public boolean checkMasterWritable() {
-        
+
         testMasterWritableJt.setDataSource(jt.getDataSource());
         // Prevent the login interface from being too long because the main library is not available
         testMasterWritableJt.setQueryTimeout(1);
         String sql = " SELECT @@read_only ";
-        
+
         try {
             Integer result = testMasterWritableJt.queryForObject(sql, Integer.class);
             if (result == null) {
@@ -188,19 +256,19 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
             LOGGER.error("[db-error] " + e, e);
             return false;
         }
-        
+
     }
-    
+
     @Override
     public JdbcTemplate getJdbcTemplate() {
         return this.jt;
     }
-    
+
     @Override
     public TransactionTemplate getTransactionTemplate() {
         return this.tjt;
     }
-    
+
     @Override
     public String getCurrentDbUrl() {
         DataSource ds = this.jt.getDataSource();
@@ -210,7 +278,7 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
         HikariDataSource bds = (HikariDataSource) ds;
         return bds.getJdbcUrl();
     }
-    
+
     @Override
     public String getHealth() {
         for (int i = 0; i < isHealthList.size(); i++) {
@@ -224,24 +292,24 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
                 }
             }
         }
-        
+
         return "UP";
     }
-    
+
     @Override
     public String getDataSourceType() {
         return dataSourceType;
     }
-    
+
     class SelectMasterTask implements Runnable {
-        
+
         @Override
         public void run() {
             if (LOGGER.isDebugEnabled()) {
                 LOGGER.debug("check master db.");
             }
             boolean isFound = false;
-            
+
             int index = -1;
             for (HikariDataSource ds : dataSourceList) {
                 index++;
@@ -261,24 +329,24 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
                     LOGGER.warn("[master-db] master db access error", e);
                 }
             }
-            
+
             if (!isFound) {
                 LOGGER.error("[master-db] master db not found.");
                 DatasourceMetrics.getDbException().increment();
             }
         }
     }
-    
+
     @SuppressWarnings("PMD.ClassNamingShouldBeCamelRule")
     class CheckDbHealthTask implements Runnable {
-        
+
         @Override
         public void run() {
             if (LOGGER.isDebugEnabled()) {
                 LOGGER.debug("check db health.");
             }
             String sql = "SELECT * FROM config_info_gray WHERE id = 1";
-            
+
             for (int i = 0; i < testJtList.size(); i++) {
                 JdbcTemplate jdbcTemplate = testJtList.get(i);
                 try {
@@ -297,7 +365,7 @@ public class ExternalDataSourceServiceImpl implements DataSourceService {
                                 InternetAddressUtil.getIpFromString(dataSourceList.get(i).getJdbcUrl()));
                     }
                     isHealthList.set(i, Boolean.FALSE);
-                    
+
                     DatasourceMetrics.getDbException().increment();
                 }
             }

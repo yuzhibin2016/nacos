@@ -16,11 +16,11 @@
 
 package com.alibaba.nacos.auth.annotation;
 
-import com.alibaba.nacos.plugin.auth.constant.ApiType;
 import com.alibaba.nacos.auth.parser.DefaultResourceParser;
 import com.alibaba.nacos.auth.parser.ResourceParser;
 import com.alibaba.nacos.common.utils.StringUtils;
 import com.alibaba.nacos.plugin.auth.constant.ActionTypes;
+import com.alibaba.nacos.plugin.auth.constant.ApiType;
 import com.alibaba.nacos.plugin.auth.constant.SignType;
 
 import java.lang.annotation.Retention;
