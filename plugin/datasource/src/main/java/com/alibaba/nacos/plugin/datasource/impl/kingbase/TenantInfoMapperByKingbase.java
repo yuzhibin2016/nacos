@@ -22,9 +22,5 @@ public class TenantInfoMapperByKingbase extends AbstractKingbaseMapper implement
         return DataSourceConstant.KINGBASE;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
 
 }

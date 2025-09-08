@@ -21,10 +21,7 @@ public class ConfigInfoTagMapperByKingbase extends AbstractKingbaseMapper implem
         return DataSourceConstant.KINGBASE;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
     @Override
     public MapperResult findAllConfigInfoTagForDumpAllFetchRows(MapperContext context) {

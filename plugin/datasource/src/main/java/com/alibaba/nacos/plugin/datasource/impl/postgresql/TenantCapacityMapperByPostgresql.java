@@ -93,9 +93,6 @@ public class TenantCapacityMapperByPostgresql extends AbstractPostgresqlMapper i
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
 }

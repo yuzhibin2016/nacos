@@ -124,9 +124,6 @@ public class ConfigTagsRelationMapperByKingbase extends AbstractKingbaseMapper i
         return DataSourceConstant.KINGBASE;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
 }

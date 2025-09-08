@@ -262,9 +262,4 @@ public class ConfigInfoMapperByKingbase extends AbstractKingbaseMapper implement
         return DataSourceConstant.KINGBASE;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
-
 }

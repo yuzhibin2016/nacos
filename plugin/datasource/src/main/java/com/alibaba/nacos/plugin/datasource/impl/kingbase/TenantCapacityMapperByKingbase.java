@@ -93,9 +93,5 @@ public class TenantCapacityMapperByKingbase extends AbstractKingbaseMapper imple
         return DataSourceConstant.KINGBASE;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
 
 }

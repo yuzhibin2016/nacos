@@ -12,6 +12,8 @@ import java.util.List;
 
 public abstract class AbstractPostgresqlMapper extends AbstractMapper {
 
+    private static final String COLUMN_SEPARATOR = "@";
+
     @Override
     public String getFunction(String functionName) {
         return functionName;
@@ -64,14 +66,18 @@ public abstract class AbstractPostgresqlMapper extends AbstractMapper {
         String method = "UPDATE ";
         sql.append(method);
         sql.append(getTableName()).append(" ").append("SET ");
-
         for (int i = 0; i < columns.size(); i++) {
-            sql.append(columns.get(i)).append(" = ").append("?");
+            String col = columns.get(i);
+            String[] parts = col.split(COLUMN_SEPARATOR, 2);
+            if(parts.length>1){
+                sql.append(parts[0]).append(" = ").append(getFunction(parts[1]));
+            }else {
+                sql.append(parts[0]).append(" = ").append("?");
+            }
             if (i != columns.size() - 1) {
                 sql.append(",");
             }
         }
-
         if (where.isEmpty()) {
             return sql.toString();
         }
@@ -160,6 +166,7 @@ public abstract class AbstractPostgresqlMapper extends AbstractMapper {
 
     /**
      * Get the datasource name.
+     *
      * @return The name of datasource.
      */
     @Override

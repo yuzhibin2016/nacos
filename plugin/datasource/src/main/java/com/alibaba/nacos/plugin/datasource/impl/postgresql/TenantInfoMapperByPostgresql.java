@@ -22,9 +22,6 @@ public class TenantInfoMapperByPostgresql extends AbstractPostgresqlMapper imple
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
 }

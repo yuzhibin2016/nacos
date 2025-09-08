@@ -22,10 +22,7 @@ public class ConfigInfoBetaMapperByPostgresql extends AbstractPostgresqlMapper i
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
     @Override
     public MapperResult findAllConfigInfoBetaForDumpAllFetchRows(MapperContext context) {

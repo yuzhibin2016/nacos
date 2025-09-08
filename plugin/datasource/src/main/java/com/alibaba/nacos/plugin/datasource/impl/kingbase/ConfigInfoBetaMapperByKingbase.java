@@ -23,11 +23,6 @@ public class ConfigInfoBetaMapperByKingbase extends AbstractKingbaseMapper imple
     }
 
     @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
-
-    @Override
     public MapperResult findAllConfigInfoBetaForDumpAllFetchRows(MapperContext context) {
         int startRow = context.getStartRow();
         int pageSize = context.getPageSize();

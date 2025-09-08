@@ -21,10 +21,7 @@ public class ConfigInfoTagMapperByPostgresql extends AbstractPostgresqlMapper im
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
     @Override
     public MapperResult findAllConfigInfoTagForDumpAllFetchRows(MapperContext context) {

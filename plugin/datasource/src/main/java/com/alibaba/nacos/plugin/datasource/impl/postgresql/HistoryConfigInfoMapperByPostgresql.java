@@ -21,14 +21,14 @@ public class HistoryConfigInfoMapperByPostgresql extends AbstractPostgresqlMappe
     public MapperResult removeConfigHistory(MapperContext context) {
         int startRow = context.getStartRow();
         int pageSize = context.getPageSize();
-        String sql = "DELETE FROM his_config_info WHERE gmt_modified < ?  OFFSET" + startRow + "  LIMIT" + pageSize + " ";
+        String sql = "DELETE FROM his_config_info WHERE gmt_modified < ?  OFFSET " + startRow + "  LIMIT " + pageSize + " ";
         return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.START_TIME)));
     }
 
     @Override
     public MapperResult pageFindConfigHistoryFetchRows(MapperContext context) {
         String sql =
-                "SELECT nid,data_id,group_id,tenant_id,app_name,src_ip,src_user,op_type,gmt_create,gmt_modified FROM his_config_info "
+                "SELECT * FROM his_config_info "
                 + "WHERE data_id = ? AND group_id = ? AND tenant_id = ? ORDER BY nid DESC  OFFSET "
                 + context.getStartRow() + " LIMIT " + context.getPageSize();
         return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.DATA_ID),
@@ -46,9 +46,6 @@ public class HistoryConfigInfoMapperByPostgresql extends AbstractPostgresqlMappe
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
 }

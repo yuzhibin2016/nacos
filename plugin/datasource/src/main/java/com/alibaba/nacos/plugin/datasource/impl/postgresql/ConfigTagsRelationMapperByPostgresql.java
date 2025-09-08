@@ -124,9 +124,6 @@ public class ConfigTagsRelationMapperByPostgresql extends AbstractPostgresqlMapp
         return DataSourceConstant.POSTGRESQL;
     }
 
-    @Override
-    public String getFunction(String functionName) {
-        return functionName;
-    }
+
 
 }
